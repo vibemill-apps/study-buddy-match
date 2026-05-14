@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Study Group - StudyBuddy Finder</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background: #f4f4f4;
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        button {
+            margin-top: 20px;
+            padding: 12px 24px;
+            background: #2980b9;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background: #1f6fa5;
+        }
+        .back-link {
+            margin-top: 20px;
+            display: inline-block;
+            color: #2980b9;
+            text-decoration: none;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Post a New Study Group</h1>
+        <form method="POST" action="{{ url_for('post') }}">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title" placeholder="e.g., Looking for CS 101 Study Buddy" required>
+
+            <label for="course">Course</label>
+            <input type="text" id="course" name="course" placeholder="e.g., CS 101, MATH 201" required>
+
+            <label for="study_method">Preferred Study Method</label>
+            <select id="study_method" name="study_method" required>
+                <option value="Active Recall">Active Recall</option>
+                <option value="Group Discussion">Group Discussion</option>
+                <option value="Problem Sets">Problem Sets</option>
+            </select>
+
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <option value="Study Group">Study Group</option>
+            </select>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description" placeholder="Describe what you're looking for..." required></textarea>
+
+            <button type="submit">Post Study Group</button>
+        </form>
+        <a href="{{ url_for('index') }}" class="back-link">← Back to Listings</a>
+    </div>
+</body>
+</html>
+<!-- idk -->
