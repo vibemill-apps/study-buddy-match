@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ item.title }} - StudyBuddy Finder</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background: #f4f4f4;
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+        .meta {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .meta span {
+            display: inline-block;
+            background: #eaf2f8;
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+        .description {
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        .actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .actions form {
+            display: inline;
+        }
+        .actions button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-interested {
+            background: #2980b9;
+            color: white;
+        }
+        .btn-interested:hover {
+            background: #1f6fa5;
+        }
+        .btn-sold {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-sold:hover {
+            background: #c0392b;
+        }
+        .btn-back {
+            background: #ecf0f1;
+            color: #333;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+        .btn-back:hover {
+            background: #d5dbdb;
+        }
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .status-badge.open {
+            background: #d5f5e3;
+            color: #1e8449;
+        }
+        .status-badge.closed {
+            background: #fadbd8;
+            color: #c0392b;
+        }
+        .interested-count {
+            margin-top: 10px;
+            font-size: 16px;
+        }
+        .back-link {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="status-badge {{ item.status }}">{{ item.status }}</div>
+        <h1>{{ item.title }}</h1>
+        <div class="meta">
+            <span>{{ item.course }}</span>
+            <span>{{ item.study_method }}</span>
+            <span>Posted by {{ item.posted_by }}</span>
+        </div>
+        <div class="description">
+            <p>{{ item.description }}</p>
+        </div>
+        <div class="interested-count">
+            👥 {{ item.interested_count }} people interested
+        </div>
+        <div class="actions">
+            {% if item.status == 'open' %}
+                <form action="{{ url_for('interested', item_id=item.id) }}" method="POST">
+                    <button type="submit" class="btn-interested">I'm Interested</button>
+                </form>
+                <form action="{{ url_for('mark_sold', item_id=item.id) }}" method="POST">
+                    <button type="submit" class="btn-sold">Mark as Closed</button>
+                </form>
+            {% endif %}
+            <a href="{{ url_for('index') }}" class="btn-back">← Back to Listings</a>
+        </div>
+        <div class="back-link">
+            <p><a href="{{ url_for('index') }}">← All Study Groups</a></p>
+        </div>
+    </div>
+</body>
+</html>
